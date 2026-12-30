@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NH FREIGHT CARRIER | Document Expiry Alert</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">NH</div>
+        <div><strong>NH FREIGHT</strong><small>DOCUMENT ALERT</small></div>
+      </div>
+      <nav>
+        <button class="nav-link active" data-page="dashboard">▦ Dashboard</button>
+        <button class="nav-link" data-page="vehicles">🚚 Vehicle & Documents</button>
+        <button class="nav-link" data-page="recipients">☎ SMS Recipients</button>
+        <button class="nav-link" data-page="alerts">◷ Alert Schedule</button>
+      </nav>
+      <div class="side-note">SAFE · FAST · ON TIME</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">FLEET DOCUMENT MANAGEMENT</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="today" id="todayLabel"></div>
+      </header>
+
+      <section id="dashboardPage" class="page active-page">
+        <div class="welcome">
+          <div><h2>Document Expiry Overview</h2><p>Track vehicle documents and prepare renewals before expiry.</p></div>
+          <button class="primary" id="quickAddBtn">＋ Add Vehicle</button>
+        </div>
+        <div class="stats">
+          <article class="stat"><span>Total Vehicles</span><b id="totalVehicles">0</b><small>Registered vehicles</small></article>
+          <article class="stat"><span>Active Documents</span><b id="activeDocs">0</b><small>Not yet expired</small></article>
+          <article class="stat warning"><span>Expiring in 7 Days</span><b id="soonDocs">0</b><small>Renewal attention</small></article>
+          <article class="stat danger"><span>Expired Documents</span><b id="expiredDocs">0</b><small>Renew immediately</small></article>
+        </div>
+        <div class="panel">
+          <div class="panel-heading"><div><h2>Upcoming & Expired Documents</h2><p>Documents requiring attention</p></div><button class="outline" data-goto="vehicles">View all</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Vehicle No.</th><th>Document</th><th>Expiry Date</th><th>Days Left</th><th>Status</th></tr></thead><tbody id="attentionRows"></tbody></table></div>
+          <div id="emptyAttention" class="empty">No document entries yet. Add a vehicle and enter its document expiry dates.</div>
+        </div>
+      </section>
+
+      <section id="vehiclesPage" class="page">
+        <div class="welcome"><div><h2>Vehicle & Document Register</h2><p>Add vehicles and maintain all six document expiry dates.</p></div><button class="primary" id="addVehicleBtn">＋ Add Vehicle</button></div>
+        <div class="toolbar"><input id="vehicleSearch" placeholder="Search vehicle number..." aria-label="Search vehicle"><button class="outline" id="exportBtn">Export CSV</button></div>
+        <div id="vehicleCards" class="vehicle-list"></div>
+        <div id="emptyVehicles" class="empty">No vehicles added. Select “Add Vehicle” to begin.</div>
+      </section>
+
+      <section id="recipientsPage" class="page">
+        <div class="welcome"><div><h2>SMS Recipients</h2><p>Add Owner and Staff mobile numbers. Each active number receives the alerts.</p></div></div>
+        <div class="panel form-panel">
+          <form id="recipientForm">
+            <div class="form-grid">
+              <label>Person / Role<input id="recipientName" required placeholder="e.g. Owner / Staff Name"></label>
+              <label>Mobile Number<input id="recipientMobile" required inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"></label>
+              <label>Recipient Type<select id="recipientRole"><option>Owner</option><option>Staff</option></select></label>
+            </div>
+            <button class="primary" type="submit">＋ Add Mobile Number</button>
+          </form>
+          <div class="table-wrap gap-top"><table><thead><tr><th>Name / Role</th><th>Mobile</th><th>Type</th><th>Action</th></tr></thead><tbody id="recipientRows"></tbody></table></div>
+          <p class="hint">Add as many Owner and Staff numbers as required. Use only numbers authorized to receive company alerts.</p>
+        </div>
+      </section>
+
+      <section id="alertsPage" class="page">
+        <div class="welcome"><div><h2>Automatic Alert Schedule</h2><p>Four reminders are configured for each document expiry date.</p></div></div>
+        <div class="panel">
+          <div class="schedule">
+            <div><span class="step">01</span><b>7 days before</b><small>First reminder</small></div>
+            <div><span class="step">02</span><b>3 days before</b><small>Second reminder</small></div>
+            <div><span class="step">03</span><b>1 day before</b><small>Urgent reminder</small></div>
+            <div><span class="step">04</span><b>Expiry date</b><small>Expiry-day reminder</small></div>
+          </div>
+          <div class="notice"><b>SMS integration status: Not connected</b><p>This starter website stores and displays your data in this browser. Live SMS delivery requires a secure backend, a daily scheduler such as n8n, an SMS provider API, and applicable India DLT registration/template approvals. Do not put an SMS API key in browser JavaScript.</p></div>
+          <h3>Supported document types</h3>
+          <div class="doc-tags" id="docTags"></div>
+        </div>
+      </section>
+      <footer>NH FREIGHT CARRIER <span>SAFE · FAST · ON TIME</span></footer>
+    </main>
+  </div>
+
+  <dialog id="vehicleDialog">
+    <form id="vehicleForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">VEHICLE REGISTER</p><h2 id="vehicleDialogTitle">Add Vehicle</h2></div><button type="button" class="close" id="closeVehicle">×</button></div>
+      <input type="hidden" id="editingVehicleId">
+      <label>Vehicle Number<input id="vehicleNumber" required placeholder="e.g. WB-23D-1234" autocomplete="off"></label>
+      <div class="document-fields" id="documentFields"></div>
+      <div class="dialog-actions"><button type="button" class="outline" id="cancelVehicle">Cancel</button><button class="primary" type="submit">Save Vehicle</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
